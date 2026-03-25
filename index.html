@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Music Reset</title>
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #666;
+      --line: #deded8;
+      --accent: #1f1f1f;
+      --ok: #1f6f43;
+      --soft: #efefe9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.03);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .goal {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 12px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #dcdcd4;
+      color: #222;
+    }
+    button.ghost {
+      background: #f0f0ea;
+      color: #222;
+      border: 1px solid var(--line);
+    }
+    .row {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .status {
+      margin-top: 10px;
+      color: var(--ok);
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .progress {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #ecece5;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-top: 10px;
+    }
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: #1f1f1f;
+      transition: width .25s ease;
+    }
+    .entries {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .entry {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .week-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+    }
+    .week-box strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    @media (max-width: 640px) {
+      .buttons, .row, .week-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">Music Reset</div>
+    <div class="subtitle">목표는 완성이 아니라 재시작입니다. 오늘은 접속만 해도 성공입니다.</div>
+
+    <section class="card">
+      <h2>오늘의 루틴</h2>
+      <div class="date" id="todayDate"></div>
+      <div class="goal">
+        오늘 목표: DAW 켜기, 20~40분 작업, 결과 판단 금지
+      </div>
+      <div class="buttons">
+        <button id="startBtn">오늘 시작</button>
+        <button id="complete20Btn">20분 완료</button>
+        <button id="complete40Btn">40분 완료</button>
+        <button id="restBtn" class="secondary">오늘은 쉬기</button>
+      </div>
+      <div class="status" id="quickStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2>기록 남기기</h2>
+      <div class="row">
+        <div>
+          <label for="duration">작업 시간</label>
+          <select id="duration">
+            <option value="10">10분</option>
+            <option value="20" selected>20분</option>
+            <option value="30">30분</option>
+            <option value="40">40분</option>
+            <option value="60">60분</option>
+          </select>
+        </div>
+        <div>
+          <label for="type">작업 유형</label>
+          <select id="type">
+            <option>스케치</option>
+            <option>루프 만들기</option>
+            <option>기타 녹음</option>
+            <option>코드 진행</option>
+            <option>드럼 정리</option>
+            <option>그냥 접속</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="memo">한 줄 메모</label>
+        <textarea id="memo" placeholder="예: 드럼 루프 하나 만듦. 기타 코드만 잡아봄."></textarea>
+      </div>
+      <div class="buttons">
+        <button id="saveBtn">오늘 기록 저장</button>
+        <button id="exportBtn" class="ghost">기록 내보내기</button>
+      </div>
+      <div class="status" id="saveStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2>이번 주 진행률</h2>
+      <div class="progress">
+        <div class="pill" id="weeklyCount">0 / 2회</div>
+        <div class="pill" id="weeklyMinutes">0분</div>
+        <div class="pill" id="streak">연속 0일</div>
+      </div>
+      <div class="bar"><div id="weeklyBar"></div></div>
+      <div class="small" style="margin-top:10px;">주 2회를 채우면 충분합니다. 넘겨도 좋지만, 무리해서 밀어붙이진 마세요.</div>
+    </section>
+
+    <section class="card">
+      <h2>4주 보기</h2>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>최근 기록</h2>
+      <div class="entries" id="entries"></div>
+      <div class="small" id="emptyState">아직 기록이 없습니다. 오늘 한 번 남겨보세요.</div>
+    </section>
+
+    <div class="footer-note">
+      이 앱은 기기 안에만 저장됩니다. 사파리에서 열었다면 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
